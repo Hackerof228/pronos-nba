@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pronos NBA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0e1116">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Pronos NBA</title>
+<style>
+:root{--fond:#0e1116;--carte:#181d26;--trait:#262d3a;--texte:#eef1f6;--doux:#8d97a8;--orange:#ff7a2f;--vert:#3ecf8e;--jaune:#f5c451}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fond);color:var(--texte);font:16px/1.4 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 16px calc(170px + env(safe-area-inset-bottom))}
+h1{font-size:28px;margin:18px 0 2px;letter-spacing:-.5px} h1 span{color:var(--orange)}
+.doux{color:var(--doux);font-size:13px}
+nav{display:flex;gap:6px;background:var(--carte);padding:4px;border-radius:12px;margin:14px 0}
+nav button{flex:1;border:0;background:none;color:var(--doux);font:600 15px inherit;font-family:inherit;padding:9px;border-radius:9px}
+nav button.actif{background:var(--trait);color:var(--texte)}
+.carte{background:var(--carte);border-radius:16px;padding:14px;margin-bottom:12px}
+.equipe{display:block;width:100%;text-align:left;background:none;color:inherit;font-family:inherit;border:1.5px solid var(--trait);border-radius:12px;padding:10px;margin-top:8px}
+.equipe.choisie{border-color:var(--orange);background:#ff7a2f1a}
+.ligne{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.nom{font-weight:600} .cote{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.barre{position:relative;height:6px;background:var(--trait);border-radius:3px;margin:8px 0 6px}
+.barre i{display:block;height:100%;border-radius:3px;background:var(--orange)}
+.barre b{position:absolute;top:-3px;width:2px;height:12px;background:var(--texte)}
+.alerte{color:var(--jaune);font-size:13px;margin-top:10px}
+#combine{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));background:#222a37;border:1px solid var(--orange);border-radius:16px;padding:12px 14px}
+table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:8px 4px;border-bottom:1px solid var(--trait);text-align:right} td:first-child,th:first-child{text-align:left}
+.ok{color:var(--vert)}
+</style>
+</head>
+<body>
+<h1>Pronos <span>NBA</span></h1>
+<p class="doux" id="maj">Chargement…</p>
+<nav><button id="b-matchs" class="actif">Matchs</button><button id="b-bilan">Bilan</button></nav>
+<main id="vue"></main>
+<div id="combine" hidden></div>
+<script>
+let data, onglet = "matchs";
+const choix = {};
+const $ = id => document.getElementById(id);
+const pct = p => p == null ? "–" : Math.round(p * 100) + " %";
+
+function equipe(m, i, dom) {
+  const nom = dom ? m.domicile : m.exterieur;
+  const p = dom ? m.modele : 1 - m.modele;
+  const marche = m.pinnacle == null ? null : dom ? m.pinnacle : 1 - m.pinnacle;
+  const cote = dom ? m.cote_dom : m.cote_ext;
+  return `<button class="equipe ${choix[i] === dom ? "choisie" : ""}" data-i="${i}" data-dom="${dom}">
+    <div class="ligne"><span class="nom">${nom}${dom ? " 🏠" : ""}</span><span class="cote">${cote ? cote.toFixed(2) : "–"}</span></div>
+    <div class="barre"><i style="width:${p * 100}%"></i>${marche == null ? "" : `<b style="left:${marche * 100}%"></b>`}</div>
+    <div class="ligne doux"><span>Modèle ${pct(p)} · Pinnacle ${pct(marche)}</span>
+    <span>${cote ? "valeur " + (p * cote).toFixed(2) : ""}</span></div></button>`;
+}
+
+function matchs() {
+  const avenir = data.matchs.map((m, i) => [m, i]).filter(([m]) => new Date(m.debut) > new Date());
+  if (!avenir.length) return `<div class="carte">Aucun match à venir pour le moment.</div>`;
+  return `<p class="doux" style="margin-bottom:10px">Barre : ton modèle. Trait blanc : Pinnacle. Touche une équipe pour composer un combiné.</p>` +
+    avenir.map(([m, i]) => `<section class="carte">
+      <p class="doux">${new Date(m.debut).toLocaleString("fr-FR", {weekday: "short", hour: "2-digit", minute: "2-digit"})}</p>
+      ${equipe(m, i, true)}${equipe(m, i, false)}
+      ${m.pinnacle != null && Math.abs(m.modele - m.pinnacle) >= .08 ? `<p class="alerte">⚠️ Gros écart avec le marché : vérifie les blessures.</p>` : ""}
+    </section>`).join("");
+}
+
+function bilan() {
+  const b = data.bilan;
+  let html = `<div class="carte"><b>Qui a raison ?</b><p class="doux">${b.matchs} matchs comparés. Il en faut plusieurs centaines pour conclure.</p>`;
+  if (b.matchs) html += `<table><tr><th></th><th>Bons vainqueurs</th><th>Brier (bas = mieux)</th></tr>
+    <tr><td>Modèle</td><td>${pct(b.modele.precision)}</td><td>${b.modele.brier.toFixed(3)}</td></tr>
+    <tr><td>Pinnacle</td><td>${pct(b.pinnacle.precision)}</td><td>${b.pinnacle.brier.toFixed(3)}</td></tr></table>`;
+  html += `</div>`;
+  if (data.historique.length) html += `<div class="carte"><table><tr><th>Derniers matchs</th><th>Modèle</th></tr>` +
+    data.historique.map(h => {
+      const juste = (h.modele > .5) === (h.resultat === 1);
+      return `<tr><td>${h.resultat ? "<b>" + h.domicile + "</b>" : h.domicile} – ${h.resultat ? h.exterieur : "<b>" + h.exterieur + "</b>"}<div class="doux">${h.date}</div></td>
+        <td class="${juste ? "ok" : "doux"}">${juste ? "✓" : "✗"} ${pct(Math.max(h.modele, 1 - h.modele))}</td></tr>`;
+    }).join("") + `</table></div>`;
+  return html;
+}
+
+function combine() {
+  const sel = Object.entries(choix).filter(([i]) => new Date(data.matchs[i].debut) > new Date());
+  $("combine").hidden = onglet !== "matchs" || !sel.length;
+  let cote = 1, modele = 1, marche = 1;
+  for (const [i, dom] of sel) {
+    const m = data.matchs[i];
+    cote *= dom ? m.cote_dom : m.cote_ext;
+    modele *= dom ? m.modele : 1 - m.modele;
+    marche = marche == null || m.pinnacle == null ? null : marche * (dom ? m.pinnacle : 1 - m.pinnacle);
+  }
+  $("combine").innerHTML = `<div class="ligne"><b>Combiné (${sel.length})</b><span class="cote">${cote ? cote.toFixed(2) : "–"}</span></div>
+    <div class="doux">Chance de passer : modèle ${pct(modele)} · Pinnacle ${pct(marche)}</div>
+    ${marche != null && cote ? `<div class="doux">Retour moyen pour 100 misés, selon Pinnacle : ${Math.round(marche * cote * 100)}</div>` : ""}`;
+}
+
+function afficher() {
+  $("vue").innerHTML = onglet === "matchs" ? matchs() : bilan();
+  for (const o of ["matchs", "bilan"]) $("b-" + o).classList.toggle("actif", o === onglet);
+  combine();
+}
+
+function charger() {
+  fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
+    if (data && data.maj !== d.maj) for (const k in choix) delete choix[k];
+    data = d;
+    $("maj").textContent = "Mis à jour le " + new Date(d.maj).toLocaleString("fr-FR", {day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"});
+    afficher();
+  }).catch(() => $("maj").textContent = "Données indisponibles. Réessaie plus tard.");
+}
+
+$("b-matchs").onclick = () => { onglet = "matchs"; afficher(); };
+$("b-bilan").onclick = () => { onglet = "bilan"; afficher(); };
+$("vue").onclick = e => {
+  const b = e.target.closest(".equipe");
+  if (!b) return;
+  const i = b.dataset.i, dom = b.dataset.dom === "true";
+  choix[i] === dom ? delete choix[i] : choix[i] = dom;
+  afficher();
+};
+document.addEventListener("visibilitychange", () => { if (!document.hidden) charger(); });
+charger();
+</script>
+</body>
+</html>
