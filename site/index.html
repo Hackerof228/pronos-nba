@@ -31,6 +31,9 @@ nav button.actif{background:var(--trait);color:var(--texte)}
 #combine{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));background:#222a37;border:1px solid var(--orange);border-radius:16px;padding:12px 14px}
 table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:8px 4px;border-bottom:1px solid var(--trait);text-align:right} td:first-child,th:first-child{text-align:left}
 .ok{color:var(--vert)}
+.coupon{border:1.5px solid var(--orange)}
+.coupon li{margin:6px 0 0 18px}
+.sante{color:var(--jaune);font-size:12px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -57,13 +60,28 @@ function equipe(m, i, dom) {
     <span>${cote ? "valeur " + (p * cote).toFixed(2) : ""}</span></div></button>`;
 }
 
+function absents(m) {
+  const liste = [...(m.absents_dom || []).map(a => [m.domicile, a]), ...(m.absents_ext || []).map(a => [m.exterieur, a])];
+  return liste.length ? `<p class="sante">🩹 ${liste.map(([e, a]) => `${a.nom} (${e.split(" ").pop()}) ${a.statut}`).join(" · ")}</p>` : "";
+}
+
+function coupons() {
+  if (!data.blessures_ok) return `<div class="carte"><b>Coupons</b><p class="alerte">Blessures indisponibles aujourd'hui : aucun coupon proposé.</p></div>`;
+  if (!data.coupons.length) return `<div class="carte"><b>Coupons du jour</b><p class="doux">Aucun coupon ne passe les filtres de prudence aujourd'hui. Ne pas parier est une réponse valable.</p></div>`;
+  return data.coupons.map(c => `<section class="carte coupon">
+    <div class="ligne"><b>${c.etiquette} · ${c.taille} sélections</b><span class="cote">${c.cote.toFixed(2)}</span></div>
+    <ul>${c.selections.map(s => `<li>${s.equipe} <span class="doux">contre ${s.adversaire} · ${s.cote.toFixed(2)}</span></li>`).join("")}</ul>
+    <p class="doux" style="margin-top:8px">Chance de passer : ${pct(c.proba)} · retour moyen pour 100 misés : ${Math.round(c.retour * 100)}</p>
+  </section>`).join("") + `<p class="doux" style="margin-bottom:12px">Chances calculées avec la plus prudente des deux estimations (modèle ou Pinnacle). Un retour sous 100 signifie une perte moyenne à long terme.</p>`;
+}
+
 function matchs() {
   const avenir = data.matchs.map((m, i) => [m, i]).filter(([m]) => new Date(m.debut) > new Date());
   if (!avenir.length) return `<div class="carte">Aucun match à venir pour le moment.</div>`;
-  return `<p class="doux" style="margin-bottom:10px">Barre : ton modèle. Trait blanc : Pinnacle. Touche une équipe pour composer un combiné.</p>` +
+  return coupons() + `<p class="doux" style="margin-bottom:10px">Barre : ton modèle. Trait blanc : Pinnacle. Touche une équipe pour composer un combiné.</p>` +
     avenir.map(([m, i]) => `<section class="carte">
       <p class="doux">${new Date(m.debut).toLocaleString("fr-FR", {weekday: "short", hour: "2-digit", minute: "2-digit"})}</p>
-      ${equipe(m, i, true)}${equipe(m, i, false)}
+      ${equipe(m, i, true)}${equipe(m, i, false)}${absents(m)}
       ${m.pinnacle != null && Math.abs(m.modele - m.pinnacle) >= .08 ? `<p class="alerte">⚠️ Gros écart avec le marché : vérifie les blessures.</p>` : ""}
     </section>`).join("");
 }
@@ -120,7 +138,9 @@ $("vue").onclick = e => {
   const b = e.target.closest(".equipe");
   if (!b) return;
   const i = b.dataset.i, dom = b.dataset.dom === "true";
-  choix[i] === dom ? delete choix[i] : choix[i] = dom;
+  if (choix[i] === dom) delete choix[i];
+  else if (choix[i] !== undefined || Object.keys(choix).length < 4) choix[i] = dom;
+  else alert("4 sélections au maximum : au-delà, le risque explose.");
   afficher();
 };
 document.addEventListener("visibilitychange", () => { if (!document.hidden) charger(); });
