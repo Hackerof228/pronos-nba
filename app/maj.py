@@ -12,6 +12,7 @@ from sklearn.preprocessing import StandardScaler
 
 import blessures
 import coupons
+import foot
 
 RACINE = Path(__file__).resolve().parent.parent
 MATCHS = RACINE / "data" / "matchs_nba.csv"
@@ -220,12 +221,17 @@ def main():
          "modele": nombre(l.modele), "pinnacle": nombre(l.pinnacle), "resultat": int(float(l.resultat))}
         for l in journal.dropna(subset=["resultat"]).sort_values("date_us", ascending=False)
         .head(30).itertuples()]
+    try:
+        etat_foot = foot.mettre_a_jour(releve)
+    except Exception as erreur:  # le football ne doit jamais bloquer la NBA
+        print("Football indisponible :", type(erreur).__name__)
+        etat_foot = None
     affiches.sort(key=lambda x: x["debut"])
     # Sans données de blessures, aucun coupon n'est proposé
     propositions = coupons.proposer(affiches) if infos is not None else []
     SORTIE.write_text(json.dumps(
         {"maj": releve, "matchs": affiches, "blessures_ok": infos is not None,
-         "coupons": propositions, "bilan": bilan, "historique": historique},
+         "coupons": propositions, "foot": etat_foot, "bilan": bilan, "historique": historique},
         ensure_ascii=False), encoding="utf-8")
     print(f"{len(affiches)} matchs à venir, {len(historique)} résultats affichés")
 

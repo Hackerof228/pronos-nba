@@ -6,6 +6,7 @@ ECART_MAX = 0.08        # écart maximal entre le modèle et Pinnacle
 COTE_MIN = 1.25         # en dessous, le gain ne vaut pas le risque
 SEUILS = {2: 0.45, 3: 0.35, 4: 0.28}   # chance minimale de passer selon la taille du coupon
 ETIQUETTES = {2: "Prudent", 3: "Équilibré", 4: "Ambitieux"}
+CHAMPS = ("equipe", "adversaire", "cote", "proba", "issue", "cle")
 
 
 def selections(matchs):
@@ -27,8 +28,8 @@ def selections(matchs):
     return retenues
 
 
-def proposer(matchs):
-    retenues = selections(matchs)
+def combiner(retenues, seuils=SEUILS):
+    """Pour chaque taille (2 à 4), le coupon au meilleur retour moyen qui passe le seuil de chance."""
     coupons = []
     for taille in (2, 3, 4):
         meilleur = None
@@ -39,14 +40,17 @@ def proposer(matchs):
             for s in groupe:
                 proba *= s["proba"]
                 cote *= s["cote"]
-            if proba < SEUILS[taille]:
+            if proba < seuils[taille]:
                 continue
             if meilleur is None or proba * cote > meilleur["retour"]:
                 meilleur = {"taille": taille, "etiquette": ETIQUETTES[taille],
-                            "selections": [{k: s[k] for k in ("equipe", "adversaire", "cote", "proba")}
-                                           for s in groupe],
+                            "selections": [{k: s[k] for k in CHAMPS if k in s} for s in groupe],
                             "cote": round(cote, 2), "proba": round(proba, 3),
                             "retour": round(proba * cote, 3)}
         if meilleur:
             coupons.append(meilleur)
     return coupons
+
+
+def proposer(matchs):
+    return combiner(selections(matchs))
