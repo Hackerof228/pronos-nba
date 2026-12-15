@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Pronos NBA">
+<meta name="apple-mobile-web-app-title" content="Pronos Sport">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0e1116">
 <link rel="apple-touch-icon" href="icone.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Pronos NBA</title>
+<title>Pronos Sport</title>
 <style>
 :root{--fond:#0e1116;--carte:#181d26;--trait:#262d3a;--texte:#eef1f6;--doux:#8d97a8;--orange:#ff7a2f;--vert:#3ecf8e;--jaune:#f5c451}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -31,20 +31,27 @@ nav button.actif{background:var(--trait);color:var(--texte)}
 #combine{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));background:#222a37;border:1px solid var(--orange);border-radius:16px;padding:12px 14px}
 table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:8px 4px;border-bottom:1px solid var(--trait);text-align:right} td:first-child,th:first-child{text-align:left}
 .ok{color:var(--vert)}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.issue{background:none;color:inherit;font-family:inherit;border:1.5px solid var(--trait);border-radius:12px;padding:8px 4px;text-align:center;min-width:0}
+.issue.choisie{border-color:var(--orange);background:#ff7a2f1a}
+.issue .nom{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.issue .cote{font-size:17px;margin:2px 0}
+.sports{margin-bottom:0}
 .coupon{border:1.5px solid var(--orange)}
 .coupon li{margin:6px 0 0 18px}
 .sante{color:var(--jaune);font-size:12px;margin-top:6px}
 </style>
 </head>
 <body>
-<h1>Pronos <span>NBA</span></h1>
+<h1>Pronos <span>Sport</span></h1>
 <p class="doux" id="maj">Chargement…</p>
+<nav class="sports"><button id="s-nba" class="actif">🏀 NBA</button><button id="s-foot">⚽ Football</button></nav>
 <nav><button id="b-matchs" class="actif">Matchs</button><button id="b-bilan">Bilan</button></nav>
 <main id="vue"></main>
 <div id="combine" hidden></div>
 <script>
-let data, onglet = "matchs";
-const choix = {};
+let data, onglet = "matchs", sport = "nba";
+const choix = {}, choixFoot = {};
 const $ = id => document.getElementById(id);
 const pct = p => p == null ? "–" : Math.round(p * 100) + " %";
 
@@ -117,24 +124,85 @@ function combine() {
     ${marche != null && cote ? `<div class="doux">Retour moyen pour 100 misés, selon Pinnacle : ${Math.round(marche * cote * 100)}</div>` : ""}`;
 }
 
+const NOMS_ISSUES = ["domicile", "nul", "extérieur"];
+
+function footCoupons(f) {
+  if (!f.coupons.length) return `<div class="carte"><b>Coupons du jour</b><p class="doux">Aucun coupon ne passe les filtres de prudence aujourd'hui. Ne pas parier est une réponse valable.</p></div>`;
+  return f.coupons.map(c => `<section class="carte coupon">
+    <div class="ligne"><b>${c.etiquette} · ${c.taille} sélections</b><span class="cote">${c.cote.toFixed(2)}</span></div>
+    <ul>${c.selections.map(s => `<li>${s.equipe} <span class="doux">gagne contre ${s.adversaire} · ${s.cote.toFixed(2)}</span></li>`).join("")}</ul>
+    <p class="doux" style="margin-top:8px">Chance de passer selon Pinnacle : ${pct(c.proba)} · retour moyen pour 100 misés : ${Math.round(c.retour * 100)}</p>
+  </section>`).join("");
+}
+
+function footMatchs() {
+  const f = data.foot;
+  if (!f) return `<div class="carte">Football indisponible pour le moment.</div>`;
+  const avenir = f.matchs.map((m, i) => [m, i]).filter(([m]) => new Date(m.debut) > new Date());
+  let html = footCoupons(f) + `<p class="doux" style="margin-bottom:10px">Pourcentages : probabilités de Pinnacle, marge retirée. Les cotes sont celles de 1xBet. Touche un résultat pour composer un combiné.</p>`;
+  if (!avenir.length) return html + `<div class="carte">Aucun match dans les prochaines 48 heures.</div>`;
+  return html + avenir.map(([m, i]) => `<section class="carte">
+    <p class="doux">${m.ligue} · ${new Date(m.debut).toLocaleString("fr-FR", {weekday: "short", hour: "2-digit", minute: "2-digit"})}</p>
+    <div class="trois">${[0, 1, 2].map(k => `<button class="issue ${choixFoot[i] === k ? "choisie" : ""}" data-i="${i}" data-k="${k}">
+      <div class="nom">${k === 0 ? m.domicile : k === 1 ? "Nul" : m.exterieur}</div>
+      <div class="cote">${m.cotes[k] ? m.cotes[k].toFixed(2) : "–"}</div>
+      <div class="doux">${pct(m.p[k])}</div></button>`).join("")}</div>
+  </section>`).join("");
+}
+
+function footBilan() {
+  const b = data.foot && data.foot.bilan;
+  if (!b) return `<div class="carte">Pas encore de bilan.</div>`;
+  const c = b.coupons;
+  return `<div class="carte"><b>Matchs suivis</b><p class="doux">${b.matchs} matchs terminés. Il en faut plusieurs centaines pour conclure.</p>
+    ${b.matchs ? `<table><tr><td>Bons favoris</td><td>${pct(b.precision_favori)}</td></tr>
+    <tr><td>Favoris à 65 % ou plus</td><td>${b.fort.matchs ? pct(b.fort.taux) + " sur " + b.fort.matchs : "–"}</td></tr></table>` : ""}</div>
+    <div class="carte"><b>Coupons proposés</b><p class="doux">${c.total} terminés.</p>
+    ${c.total ? `<table><tr><td>Passés</td><td>${c.passes} sur ${c.total}</td></tr>
+    <tr><td>Retour réel pour 100 misés</td><td>${c.retour}</td></tr></table>` : ""}</div>`;
+}
+
+function combineFoot() {
+  const f = data.foot;
+  const sel = f ? Object.entries(choixFoot).filter(([i]) => new Date(f.matchs[i].debut) > new Date()) : [];
+  $("combine").hidden = onglet !== "matchs" || !sel.length;
+  let cote = 1, proba = 1;
+  for (const [i, k] of sel) { const m = f.matchs[i]; cote *= m.cotes[k] || NaN; proba *= m.p[k]; }
+  $("combine").innerHTML = `<div class="ligne"><b>Combiné (${sel.length})</b><span class="cote">${isNaN(cote) ? "–" : cote.toFixed(2)}</span></div>
+    <div class="doux">Chance de passer selon Pinnacle : ${pct(proba)}</div>
+    ${isNaN(cote) ? "" : `<div class="doux">Retour moyen pour 100 misés : ${Math.round(proba * cote * 100)}</div>`}`;
+}
+
 function afficher() {
-  $("vue").innerHTML = onglet === "matchs" ? matchs() : bilan();
+  $("vue").innerHTML = sport === "foot" ? (onglet === "matchs" ? footMatchs() : footBilan())
+                                         : (onglet === "matchs" ? matchs() : bilan());
   for (const o of ["matchs", "bilan"]) $("b-" + o).classList.toggle("actif", o === onglet);
-  combine();
+  for (const s of ["nba", "foot"]) $("s-" + s).classList.toggle("actif", s === sport);
+  sport === "foot" ? combineFoot() : combine();
 }
 
 function charger() {
   fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
-    if (data && data.maj !== d.maj) for (const k in choix) delete choix[k];
+    if (data && data.maj !== d.maj) { for (const k in choix) delete choix[k]; for (const k in choixFoot) delete choixFoot[k]; }
     data = d;
     $("maj").textContent = "Mis à jour le " + new Date(d.maj).toLocaleString("fr-FR", {day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"});
     afficher();
   }).catch(() => $("maj").textContent = "Données indisponibles. Réessaie plus tard.");
 }
 
+$("s-nba").onclick = () => { sport = "nba"; afficher(); };
+$("s-foot").onclick = () => { sport = "foot"; afficher(); };
 $("b-matchs").onclick = () => { onglet = "matchs"; afficher(); };
 $("b-bilan").onclick = () => { onglet = "bilan"; afficher(); };
 $("vue").onclick = e => {
+  const f = e.target.closest(".issue");
+  if (f) {
+    const i = f.dataset.i, k = Number(f.dataset.k);
+    if (choixFoot[i] === k) delete choixFoot[i];
+    else if (choixFoot[i] !== undefined || Object.keys(choixFoot).length < 4) choixFoot[i] = k;
+    else alert("4 sélections au maximum : au-delà, le risque explose.");
+    return afficher();
+  }
   const b = e.target.closest(".equipe");
   if (!b) return;
   const i = b.dataset.i, dom = b.dataset.dom === "true";
