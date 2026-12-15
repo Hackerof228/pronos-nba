@@ -10,10 +10,14 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+import blessures
+import coupons
+
 RACINE = Path(__file__).resolve().parent.parent
 MATCHS = RACINE / "data" / "matchs_nba.csv"
 JOURNAL = RACINE / "data" / "journal.csv"
 COTES = RACINE / "data" / "cotes.csv"
+BLESSURES = RACINE / "data" / "blessures.csv"
 SORTIE = RACINE / "site" / "data.json"
 NOMS = {"Los Angeles Clippers": "LA Clippers"}
 VARIABLES = ["ECART_ELO", "DIFF_TAUX_10", "DIFF_ECART_10", "DIFF_REPOS",
@@ -178,6 +182,9 @@ def main():
     if not a_venir.empty:
         a_venir.assign(releve=releve).to_csv(COTES, mode="a", header=not COTES.exists(), index=False)
     probas = predire(df, a_venir) if not a_venir.empty else {}
+    infos, brut = blessures.preparer()
+    if brut is not None and not brut.empty:
+        brut.assign(releve=releve).to_csv(BLESSURES, mode="a", header=not BLESSURES.exists(), index=False)
 
     affiches, nouveaux = [], []
     for numero, m in enumerate(a_venir.itertuples(), start=1):
@@ -187,11 +194,17 @@ def main():
         if pd.notna(m.pinnacle_dom) and pd.notna(m.pinnacle_ext):
             marche = (1 / m.pinnacle_dom) / (1 / m.pinnacle_dom + 1 / m.pinnacle_ext)
         ligne = {"domicile": m.domicile, "exterieur": m.exterieur,
-                 "debut": m.debut.isoformat(), "modele": nombre(probas[numero]),
+                 "debut": m.debut.isoformat(),
+                 "modele": nombre(blessures.ajuster(probas[numero], infos, m.domicile, m.exterieur)),
                  "pinnacle": nombre(marche), "cote_dom": nombre(m.onexbet_dom),
                  "cote_ext": nombre(m.onexbet_ext)}
-        affiches.append(ligne)
         nouveaux.append({**ligne, "date_us": m.date_us.strftime("%Y-%m-%d"), "resultat": None})
+        if infos is not None:
+            ligne["absents_dom"] = infos.get(m.domicile, {}).get("absents", [])
+            ligne["absents_ext"] = infos.get(m.exterieur, {}).get("absents", [])
+            ligne["incertain"] = bool(infos.get(m.domicile, {}).get("star_incertaine")
+                                      or infos.get(m.exterieur, {}).get("star_incertaine"))
+        affiches.append(ligne)
 
     journal = tenir_journal(df, nouveaux)
     finis = journal.dropna(subset=["resultat", "modele", "pinnacle"]).astype(
@@ -207,9 +220,13 @@ def main():
          "modele": nombre(l.modele), "pinnacle": nombre(l.pinnacle), "resultat": int(float(l.resultat))}
         for l in journal.dropna(subset=["resultat"]).sort_values("date_us", ascending=False)
         .head(30).itertuples()]
+    affiches.sort(key=lambda x: x["debut"])
+    # Sans données de blessures, aucun coupon n'est proposé
+    propositions = coupons.proposer(affiches) if infos is not None else []
     SORTIE.write_text(json.dumps(
-        {"maj": releve, "matchs": sorted(affiches, key=lambda x: x["debut"]),
-         "bilan": bilan, "historique": historique}, ensure_ascii=False), encoding="utf-8")
+        {"maj": releve, "matchs": affiches, "blessures_ok": infos is not None,
+         "coupons": propositions, "bilan": bilan, "historique": historique},
+        ensure_ascii=False), encoding="utf-8")
     print(f"{len(affiches)} matchs à venir, {len(historique)} résultats affichés")
 
 
