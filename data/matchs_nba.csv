@@ -24719,3 +24719,5 @@ SEASON_ID,TEAM_ID,TEAM_ABBREVIATION,TEAM_NAME,GAME_ID,GAME_DATE,MATCHUP,WL,MIN,F
 ,1610612750,,Minnesota Timberwolves,401910113,2026-12-14,@,W,,,,,,,,,,,,,,,,,,,,4,,2026-27
 ,1610612747,,Los Angeles Lakers,401910114,2026-12-14,vs.,W,,,,,,,,,,,,,,,,,,,,8,,2026-27
 ,1610612740,,New Orleans Pelicans,401910114,2026-12-14,@,L,,,,,,,,,,,,,,,,,,,,-8,,2026-27
+,1610612739,,Cleveland Cavaliers,401910115,2026-12-15,vs.,L,,,,,,,,,,,,,,,,,,,,-4,,2026-27
+,1610612759,,San Antonio Spurs,401910115,2026-12-15,@,W,,,,,,,,,,,,,,,,,,,,4,,2026-27
