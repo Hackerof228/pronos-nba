@@ -17,16 +17,19 @@ date_us,domicile,exterieur,debut,modele,pinnacle,cote_dom,cote_ext,resultat
 2026-12-17,Philadelphia 76ers,Dallas Mavericks,2026-12-18T00:10:00+00:00,0.675,0.7354,1.36,3.33,1.0
 2026-12-17,Indiana Pacers,Portland Trail Blazers,2026-12-18T00:10:00+00:00,0.5009,0.4518,2.15,1.75,0.0
 2026-12-17,Denver Nuggets,Atlanta Hawks,2026-12-18T02:10:00+00:00,0.6,0.6029,1.56,2.53,0.0
-2026-12-18,Charlotte Hornets,Oklahoma City Thunder,2026-12-19T00:10:00+00:00,0.3701,0.3971,2.51,1.57,
-2026-12-18,Toronto Raptors,Golden State Warriors,2026-12-19T00:10:00+00:00,0.4807,0.4453,1.98,1.88,
-2026-12-18,Washington Wizards,New York Knicks,2026-12-19T00:10:00+00:00,0.3256,0.305,3.18,1.39,
-2026-12-18,Boston Celtics,Utah Jazz,2026-12-19T00:40:00+00:00,0.881,0.8228,1.15,5.89,
-2026-12-18,Brooklyn Nets,Orlando Magic,2026-12-19T00:40:00+00:00,0.5014,0.3893,2.54,1.56,
-2026-12-18,Detroit Pistons,Cleveland Cavaliers,2026-12-19T00:40:00+00:00,0.5512,0.5064,1.91,1.96,
-2026-12-18,San Antonio Spurs,Chicago Bulls,2026-12-19T01:10:00+00:00,0.8197,0.8226,1.15,6.1,
-2026-12-18,Memphis Grizzlies,Houston Rockets,2026-12-19T01:10:00+00:00,0.316,0.3505,2.65,1.52,
-2026-12-18,Miami Heat,LA Clippers,2026-12-19T01:10:00+00:00,0.7512,0.8033,1.18,5.33,
-2026-12-18,Minnesota Timberwolves,Los Angeles Lakers,2026-12-19T01:10:00+00:00,0.5287,0.5768,1.65,2.32,
-2026-12-18,Milwaukee Bucks,Phoenix Suns,2026-12-19T01:10:00+00:00,0.3006,0.3228,3.23,1.38,
-2026-12-18,New Orleans Pelicans,Sacramento Kings,2026-12-19T01:10:00+00:00,0.7118,0.7248,1.31,3.64,
-2026-12-19,Dallas Mavericks,Chicago Bulls,2026-12-20T01:10:00+00:00,0.5837,,,,
+2026-12-18,Charlotte Hornets,Oklahoma City Thunder,2026-12-19T00:10:00+00:00,0.3701,0.3971,2.51,1.57,1.0
+2026-12-18,Toronto Raptors,Golden State Warriors,2026-12-19T00:10:00+00:00,0.4807,0.4453,1.98,1.88,1.0
+2026-12-18,Washington Wizards,New York Knicks,2026-12-19T00:10:00+00:00,0.3256,0.305,3.18,1.39,1.0
+2026-12-18,Boston Celtics,Utah Jazz,2026-12-19T00:40:00+00:00,0.881,0.8228,1.15,5.89,1.0
+2026-12-18,Brooklyn Nets,Orlando Magic,2026-12-19T00:40:00+00:00,0.5014,0.3893,2.54,1.56,0.0
+2026-12-18,Detroit Pistons,Cleveland Cavaliers,2026-12-19T00:40:00+00:00,0.5512,0.5064,1.91,1.96,1.0
+2026-12-18,San Antonio Spurs,Chicago Bulls,2026-12-19T01:10:00+00:00,0.8197,0.8226,1.15,6.1,0.0
+2026-12-18,Memphis Grizzlies,Houston Rockets,2026-12-19T01:10:00+00:00,0.316,0.3505,2.65,1.52,0.0
+2026-12-18,Miami Heat,LA Clippers,2026-12-19T01:10:00+00:00,0.7512,0.8033,1.18,5.33,1.0
+2026-12-18,Minnesota Timberwolves,Los Angeles Lakers,2026-12-19T01:10:00+00:00,0.5287,0.5768,1.65,2.32,0.0
+2026-12-18,Milwaukee Bucks,Phoenix Suns,2026-12-19T01:10:00+00:00,0.3006,0.3228,3.23,1.38,0.0
+2026-12-18,New Orleans Pelicans,Sacramento Kings,2026-12-19T01:10:00+00:00,0.7118,0.7248,1.31,3.64,0.0
+2026-12-19,Charlotte Hornets,Portland Trail Blazers,2026-12-19T23:10:00+00:00,0.5496,0.3669,2.65,1.52,
+2026-12-19,Atlanta Hawks,Orlando Magic,2026-12-20T00:10:00+00:00,0.636,0.6174,1.56,2.54,
+2026-12-19,Dallas Mavericks,Chicago Bulls,2026-12-20T01:10:00+00:00,0.6452,0.6674,1.43,2.98,
+2026-12-19,Denver Nuggets,Los Angeles Lakers,2026-12-20T02:10:00+00:00,0.4607,0.6455,1.48,2.79,
