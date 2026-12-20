@@ -31,5 +31,8 @@ date_us,domicile,exterieur,debut,modele,pinnacle,cote_dom,cote_ext,resultat
 2026-12-18,New Orleans Pelicans,Sacramento Kings,2026-12-19T01:10:00+00:00,0.7118,0.7248,1.31,3.64,0.0
 2026-12-19,Charlotte Hornets,Portland Trail Blazers,2026-12-19T23:10:00+00:00,0.5496,0.4074,2.46,1.59,
 2026-12-19,Atlanta Hawks,Orlando Magic,2026-12-20T00:10:00+00:00,0.636,0.6044,1.56,2.54,
-2026-12-19,Dallas Mavericks,Chicago Bulls,2026-12-20T01:10:00+00:00,0.7145,0.6772,1.39,3.13,
-2026-12-19,Denver Nuggets,Los Angeles Lakers,2026-12-20T02:10:00+00:00,0.7013,0.6963,1.39,3.18,
+2026-12-19,Dallas Mavericks,Chicago Bulls,2026-12-20T01:10:00+00:00,0.6882,0.6613,1.46,2.86,
+2026-12-19,Denver Nuggets,Los Angeles Lakers,2026-12-20T02:10:00+00:00,0.7058,0.6941,1.38,3.23,
+2026-12-20,Toronto Raptors,Houston Rockets,2026-12-20T20:40:00+00:00,0.2387,,,,
+2026-12-20,Memphis Grizzlies,Phoenix Suns,2026-12-20T21:10:00+00:00,0.4299,,,,
+2026-12-20,Miami Heat,Sacramento Kings,2026-12-20T23:10:00+00:00,0.8401,,,,
