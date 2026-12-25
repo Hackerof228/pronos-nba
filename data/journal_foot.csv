@@ -38,3 +38,10 @@ debut,ligue,slug,domicile,exterieur,p_dom,p_nul,p_ext,resultat
 2026-12-20T20:00:00+00:00,La Liga,esp.1,Deportivo La Coruña,Real Madrid,0.0742,0.1259,0.8,A
 2026-12-21T20:00:00+00:00,Premier League,eng.1,Chelsea,Aston Villa,0.4556,0.2521,0.2923,A
 2026-12-21T20:00:00+00:00,La Liga,esp.1,Athletic Bilbao,Real Betis,0.5054,0.2438,0.2508,H
+2026-12-26T12:30:00+00:00,Premier League,eng.1,Aston Villa,Leeds United,0.4411,0.2718,0.2871,
+2026-12-26T15:00:00+00:00,Premier League,eng.1,Tottenham Hotspur,Bournemouth,0.422,0.2689,0.3091,
+2026-12-26T15:00:00+00:00,Premier League,eng.1,Ipswich Town,Brentford,0.2055,0.223,0.5715,
+2026-12-26T15:00:00+00:00,Premier League,eng.1,Fulham,Brighton and Hove Albion,0.231,0.2595,0.5095,
+2026-12-26T15:00:00+00:00,Premier League,eng.1,Everton,Sunderland,0.509,0.2779,0.213,
+2026-12-26T17:30:00+00:00,Premier League,eng.1,Hull City,Liverpool,0.1607,0.2112,0.6281,
+2026-12-26T20:00:00+00:00,Premier League,eng.1,Newcastle United,Manchester City,0.2523,0.2351,0.5126,
