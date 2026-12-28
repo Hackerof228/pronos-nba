@@ -46,5 +46,8 @@ debut,ligue,slug,domicile,exterieur,p_dom,p_nul,p_ext,resultat
 2026-12-26T17:30:00+00:00,Premier League,eng.1,Hull City,Liverpool,0.1497,0.2005,0.6499,D
 2026-12-26T20:00:00+00:00,Premier League,eng.1,Newcastle United,Manchester City,0.2545,0.2481,0.4974,A
 2026-12-27T14:00:00+00:00,Premier League,eng.1,Coventry City,Chelsea,0.2024,0.2219,0.5758,A
-2026-12-27T16:30:00+00:00,Premier League,eng.1,Manchester United,Nottingham Forest,0.4572,0.2578,0.2851,
-2026-12-27T19:00:00+00:00,Premier League,eng.1,Crystal Palace,Arsenal,0.1173,0.1885,0.6943,
+2026-12-27T16:30:00+00:00,Premier League,eng.1,Manchester United,Nottingham Forest,0.4572,0.2578,0.2851,H
+2026-12-27T19:00:00+00:00,Premier League,eng.1,Crystal Palace,Arsenal,0.1173,0.1885,0.6943,D
+2026-12-29T19:30:00+00:00,Premier League,eng.1,Tottenham Hotspur,Brighton and Hove Albion,0.3312,0.2897,0.3791,
+2026-12-29T19:30:00+00:00,Premier League,eng.1,Hull City,Leeds United,0.2054,0.2678,0.5268,
+2026-12-29T20:15:00+00:00,Premier League,eng.1,Everton,Manchester City,0.1911,0.2228,0.5861,
