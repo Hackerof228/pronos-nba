@@ -96,8 +96,16 @@ date_us,domicile,exterieur,debut,modele,pinnacle,cote_dom,cote_ext,resultat
 2026-12-27,Golden State Warriors,Minnesota Timberwolves,2026-12-28T01:40:00+00:00,0.4996,0.4833,2.04,1.83,1.0
 2026-12-27,LA Clippers,Philadelphia 76ers,2026-12-28T02:10:00+00:00,0.3402,0.2452,4.22,1.25,0.0
 2026-12-27,Los Angeles Lakers,Memphis Grizzlies,2026-12-28T02:10:00+00:00,0.6424,0.5494,1.71,2.22,1.0
-2026-12-28,Toronto Raptors,New Orleans Pelicans,2026-12-29T00:40:00+00:00,0.5281,0.6156,1.56,2.53,
-2026-12-28,Boston Celtics,Cleveland Cavaliers,2026-12-29T01:10:00+00:00,0.8366,0.7652,1.29,3.81,
+2026-12-28,Toronto Raptors,New Orleans Pelicans,2026-12-29T00:40:00+00:00,0.5281,0.6156,1.56,2.53,1.0
+2026-12-28,Boston Celtics,Cleveland Cavaliers,2026-12-29T01:10:00+00:00,0.8366,0.7652,1.29,3.81,1.0
 2026-12-28,Phoenix Suns,Golden State Warriors,2026-12-29T02:10:00+00:00,0.7236,0.7524,1.27,3.99,
 2026-12-28,Denver Nuggets,Minnesota Timberwolves,2026-12-29T03:40:00+00:00,0.7455,0.6636,1.46,2.86,
-2026-12-29,Atlanta Hawks,Chicago Bulls,2026-12-30T00:10:00+00:00,0.5206,,,,
+2026-12-29,Atlanta Hawks,Chicago Bulls,2026-12-30T00:10:00+00:00,0.5207,0.6589,1.45,2.9,
+2026-12-29,Charlotte Hornets,Orlando Magic,2026-12-30T00:10:00+00:00,0.5143,0.5129,1.86,2.0,
+2026-12-29,Indiana Pacers,LA Clippers,2026-12-30T00:10:00+00:00,0.653,0.7047,1.36,3.29,
+2026-12-29,Dallas Mavericks,Miami Heat,2026-12-30T01:10:00+00:00,0.4594,0.4821,2.06,1.81,
+2026-12-29,Memphis Grizzlies,San Antonio Spurs,2026-12-30T01:10:00+00:00,0.4501,0.3538,2.72,1.5,
+2026-12-29,Oklahoma City Thunder,Milwaukee Bucks,2026-12-30T01:10:00+00:00,0.8728,0.8324,1.17,5.52,
+2026-12-29,Portland Trail Blazers,Brooklyn Nets,2026-12-30T03:10:00+00:00,0.5873,0.6846,1.44,2.94,
+2026-12-29,Sacramento Kings,Philadelphia 76ers,2026-12-30T03:10:00+00:00,0.2869,0.2625,3.56,1.32,
+2026-12-29,Los Angeles Lakers,Houston Rockets,2026-12-30T03:40:00+00:00,0.431,0.4604,2.15,1.75,
