@@ -103,13 +103,15 @@ date_us,domicile,exterieur,debut,modele,pinnacle,cote_dom,cote_ext,resultat
 2026-12-29,Atlanta Hawks,Chicago Bulls,2026-12-30T00:10:00+00:00,0.5229,0.6543,1.46,2.86,1.0
 2026-12-29,Charlotte Hornets,Orlando Magic,2026-12-30T00:10:00+00:00,0.5098,0.5115,1.83,2.04,1.0
 2026-12-29,Indiana Pacers,LA Clippers,2026-12-30T00:10:00+00:00,0.6528,0.7581,1.26,4.12,1.0
-2026-12-29,Dallas Mavericks,Miami Heat,2026-12-30T01:10:00+00:00,0.4593,0.4645,2.14,1.76,
-2026-12-29,Memphis Grizzlies,San Antonio Spurs,2026-12-30T01:10:00+00:00,0.4202,0.3966,2.48,1.58,
-2026-12-29,Oklahoma City Thunder,Milwaukee Bucks,2026-12-30T01:10:00+00:00,0.8888,0.822,1.16,5.83,
-2026-12-29,Portland Trail Blazers,Brooklyn Nets,2026-12-30T03:10:00+00:00,0.6695,0.7575,1.27,3.99,
-2026-12-29,Sacramento Kings,Philadelphia 76ers,2026-12-30T03:10:00+00:00,0.2869,0.2043,4.82,1.21,
-2026-12-29,Los Angeles Lakers,Houston Rockets,2026-12-30T03:40:00+00:00,0.5456,0.4911,1.99,1.88,
-2026-12-30,Detroit Pistons,New Orleans Pelicans,2026-12-31T00:10:00+00:00,0.7165,,1.28,3.89,
-2026-12-30,Toronto Raptors,Washington Wizards,2026-12-31T00:40:00+00:00,0.5331,,,,
-2026-12-30,Chicago Bulls,Boston Celtics,2026-12-31T01:10:00+00:00,0.2206,,5.16,1.19,
-2026-12-30,Utah Jazz,New York Knicks,2026-12-31T02:10:00+00:00,0.2831,,2.51,1.57,
+2026-12-29,Dallas Mavericks,Miami Heat,2026-12-30T01:10:00+00:00,0.4593,0.4645,2.14,1.76,1.0
+2026-12-29,Memphis Grizzlies,San Antonio Spurs,2026-12-30T01:10:00+00:00,0.4202,0.3966,2.48,1.58,0.0
+2026-12-29,Oklahoma City Thunder,Milwaukee Bucks,2026-12-30T01:10:00+00:00,0.8888,0.822,1.16,5.83,1.0
+2026-12-29,Portland Trail Blazers,Brooklyn Nets,2026-12-30T03:10:00+00:00,0.6695,0.7575,1.27,3.99,1.0
+2026-12-29,Sacramento Kings,Philadelphia 76ers,2026-12-30T03:10:00+00:00,0.2869,0.2043,4.82,1.21,0.0
+2026-12-29,Los Angeles Lakers,Houston Rockets,2026-12-30T03:40:00+00:00,0.5456,0.4911,1.99,1.88,1.0
+2026-12-30,Detroit Pistons,New Orleans Pelicans,2026-12-31T00:10:00+00:00,0.7552,0.7657,1.26,4.15,
+2026-12-30,Toronto Raptors,Washington Wizards,2026-12-31T00:40:00+00:00,0.5825,0.7302,1.31,3.66,
+2026-12-30,Chicago Bulls,Boston Celtics,2026-12-31T01:10:00+00:00,0.2129,0.1743,5.49,1.17,
+2026-12-30,Utah Jazz,New York Knicks,2026-12-31T02:10:00+00:00,0.2677,0.3472,2.71,1.5,
+2026-12-30,Phoenix Suns,Philadelphia 76ers,2026-12-31T02:10:00+00:00,0.5146,0.58,1.68,2.27,
+2026-12-30,Golden State Warriors,Houston Rockets,2026-12-31T03:10:00+00:00,0.2294,0.2703,3.65,1.31,
