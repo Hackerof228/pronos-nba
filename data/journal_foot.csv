@@ -51,10 +51,11 @@ debut,ligue,slug,domicile,exterieur,p_dom,p_nul,p_ext,resultat
 2026-12-29T19:30:00+00:00,Premier League,eng.1,Tottenham Hotspur,Brighton and Hove Albion,0.3287,0.2819,0.3894,D
 2026-12-29T19:30:00+00:00,Premier League,eng.1,Hull City,Leeds United,0.2147,0.2704,0.5149,A
 2026-12-29T20:15:00+00:00,Premier League,eng.1,Everton,Manchester City,0.185,0.2179,0.5972,D
-2026-12-30T19:30:00+00:00,Premier League,eng.1,Fulham,Arsenal,0.1463,0.2166,0.6371,
-2026-12-30T19:30:00+00:00,Premier League,eng.1,Crystal Palace,Bournemouth,0.254,0.256,0.49,
-2026-12-30T19:30:00+00:00,Premier League,eng.1,Coventry City,Brentford,0.2147,0.2278,0.5576,
-2026-12-30T19:30:00+00:00,Premier League,eng.1,Manchester United,Sunderland,0.6076,0.2128,0.1796,
-2026-12-30T19:30:00+00:00,Premier League,eng.1,Newcastle United,Nottingham Forest,0.4533,0.2695,0.2772,
-2026-12-30T20:15:00+00:00,Premier League,eng.1,Aston Villa,Liverpool,0.3823,0.2471,0.3706,
-2026-12-30T20:15:00+00:00,Premier League,eng.1,Ipswich Town,Chelsea,0.1961,0.2217,0.5823,
+2026-12-30T19:30:00+00:00,Premier League,eng.1,Fulham,Arsenal,0.1463,0.2166,0.6371,A
+2026-12-30T19:30:00+00:00,Premier League,eng.1,Crystal Palace,Bournemouth,0.254,0.256,0.49,A
+2026-12-30T19:30:00+00:00,Premier League,eng.1,Coventry City,Brentford,0.2147,0.2278,0.5576,A
+2026-12-30T19:30:00+00:00,Premier League,eng.1,Manchester United,Sunderland,0.6076,0.2128,0.1796,H
+2026-12-30T19:30:00+00:00,Premier League,eng.1,Newcastle United,Nottingham Forest,0.4533,0.2695,0.2772,D
+2026-12-30T20:15:00+00:00,Premier League,eng.1,Aston Villa,Liverpool,0.3823,0.2471,0.3706,A
+2026-12-30T20:15:00+00:00,Premier League,eng.1,Ipswich Town,Chelsea,0.1961,0.2217,0.5823,A
+2027-01-01T20:00:00+00:00,Premier League,eng.1,Leeds United,Everton,0.526,0.2681,0.2059,
